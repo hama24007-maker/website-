@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜田高校 オープンスクール</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景画像の設定 */
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: brightness(0.7);
+            transition: background-image 1s ease-in-out;
+        }
+
+        /* 右端に表示する文字 (縦書きに変更) */
+        .fixed-text {
+            position: fixed;
+            right: -450px; /* 文字をさらに右に移動しました */
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            white-space: nowrap;
+            color: white;
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 20;
+        }
+
+        /* スライドショーのコンテナ */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slider-image.active {
+            opacity: 1;
+        }
+
+        /* コンテンツセクション */
+        .content-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* スクロールする項目 (プログラムや部活動) */
+        .scrolling-container {
+            width: 100%;
+            overflow-x: auto; /* ここで手動スクロールを有効にします */
+            white-space: nowrap;
+        }
+        
+        /* スクロールバーを非表示にする (Webkit系ブラウザ用) */
+        .scrolling-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrolling-items {
+            display: flex; /* flexboxで横並びを確保 */
+            animation: none; /* アニメーションを無効にします */
+        }
+
+        .scrolling-item {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 250px;
+            height: 250px;
+            padding: 20px;
+            background-color: #e0f7fa;
+            border-radius: 12px;
+            margin-right: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            white-space: normal;
+            text-align: center;
+            flex-shrink: 0; /* 子要素が縮まないように設定 */
+        }
+        
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .fixed-text {
+                font-size: 2.5rem;
+                right: -350px; /* 文字をさらに右に移動しました */
+            }
+            .scrolling-item {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 背景画像 -->
+    <div class="background-image" id="backgroundImage"></div>
+    
+    <!-- 右端の固定テキスト -->
+    <div class="fixed-text">HAMADA HIGH SCHOOL</div>
+
+    <!-- メインコンテンツ -->
+    <div class="p-4 sm:p-8 md:p-16 max-w-7xl mx-auto">
+        <!-- スライドショー -->
+        <div class="slider-container mb-8">
+            <img src="https://placehold.co/1200x350/007bff/ffffff?text=オープンスクール写真1" class="slider-image active" alt="オープンスクール風景1">
+            <img src="https://placehold.co/1200x350/ff6f00/ffffff?text=オープンスクール写真2" class="slider-image" alt="オープンスクール風景2">
+            <img src="https://placehold.co/1200x350/004d40/ffffff?text=オープンスクール写真3" class="slider-image" alt="オープンスクール風景3">
+        </div>
+        
+        <!-- メインコンテンツ -->
+        <main class="content-section">
+            <h1 class="text-4xl font-bold text-center text-teal-800 mb-6">浜田高校 オープンスクール2025</h1>
+            <p class="text-center text-lg text-gray-700 mb-8">
+                あなたの未来を、ここで見つけよう。<br>
+                浜田高校の魅力を、体験を通して知るチャンスです！
+            </p>
+
+            <!-- プログラムセクション -->
+            <section class="mb-8 p-6 bg-cyan-50 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold text-teal-700 mb-4 border-b-2 border-teal-600 pb-2">プログラム</h2>
+                <p class="text-gray-800 mb-4">当日は、体験授業や部活動見学など、楽しい企画をたくさん用意しています。</p>
+                <div class="scrolling-container">
+                    <div class="scrolling-items">
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">学校見学</h3>
+                            <p class="text-gray-700">学校の施設を隅々までご案内します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">部活動体験</h3>
+                            <p class="text-gray-700">憧れの部活動を体験してみよう！</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">個別相談会</h3>
+                            <p class="text-gray-700">先生と保護者様で個別にご相談いただけます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">在校生交流会</h3>
+                            <p class="text-gray-700">リアルな学校生活について、何でも聞いてみよう。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 部活動一覧セクション -->
+            <section class="mb-8 p-6 bg-cyan-50 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold text-teal-700 mb-4 border-b-2 border-teal-600 pb-2">部活動一覧</h2>
+                <p class="text-gray-800 mb-4">浜田高校には、多種多様な部活動があります。あなたの興味に合った部活動を見つけて、高校生活を充実させましょう！</p>
+                <div class="scrolling-container">
+                    <div class="scrolling-items">
+                        <!-- 運動部 -->
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">野球部</h3>
+                            <p class="text-gray-700">甲子園出場を目指して日々練習に励んでいます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">サッカー部</h3>
+                            <p class="text-gray-700">チームで協力し、全国大会を目指します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">バスケットボール部</h3>
+                            <p class="text-gray-700">男女ともに活発に活動し、県大会優勝を目指します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">バレーボール部</h3>
+                            <p class="text-gray-700">チームワークを大切に、勝利を追求します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">ソフトテニス部</h3>
+                            <p class="text-gray-700">技術と精神を磨き、試合での勝利を目指します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">卓球部</h3>
+                            <p class="text-gray-700">集中力と瞬発力を鍛え、個人・団体戦での活躍を目指します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">剣道部</h3>
+                            <p class="text-gray-700">心身を鍛え、礼儀を重んじる古武道を学びます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">柔道部</h3>
+                            <p class="text-gray-700">技を磨き、心身ともに強さを追求します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">弓道部</h3>
+                            <p class="text-gray-700">精神統一し、的に向かって矢を放ちます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">陸上競技部</h3>
+                            <p class="text-gray-700">自己ベストを目指し、ひたすら走り続けます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">水泳部</h3>
+                            <p class="text-gray-700">水中で自己の限界に挑戦し、タイムを縮めます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">山岳部</h3>
+                            <p class="text-gray-700">自然と向き合い、登山を通して協調性を育みます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">硬式テニス部</h3>
+                            <p class="text-gray-700">テニスコートを駆け回り、爽やかな汗を流します。</p>
+                        </div>
+                        <!-- 文化部 -->
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">吹奏楽部</h3>
+                            <p class="text-gray-700">美しいハーモニーを奏で、コンクールでの金賞を目指します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">合唱部</h3>
+                            <p class="text-gray-700">歌声で心を一つにし、感動を届けます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">科学部</h3>
+                            <p class="text-gray-700">身近な疑問から宇宙の謎まで、実験を通して探求します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">美術部</h3>
+                            <p class="text-gray-700">個性あふれる作品を制作し、感性を磨きます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">書道部</h3>
+                            <p class="text-gray-700">一筆に心を込め、文字の美しさを追求します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">写真部</h3>
+                            <p class="text-gray-700">一瞬を切り取り、心に残る風景や瞬間を記録します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">文芸部</h3>
+                            <p class="text-gray-700">物語や詩、エッセイなど、言葉の力で世界を表現します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">茶道部</h3>
+                            <p class="text-gray-700">茶の湯の精神を学び、日本の伝統文化に触れます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">演劇部</h3>
+                            <p class="text-gray-700">仲間と一つの舞台を創り上げ、表現力を高めます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">放送部</h3>
+                            <p class="text-gray-700">声で学校の情報を伝え、イベントを盛り上げます。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">新聞部</h3>
+                            <p class="text-gray-700">校内での出来事を取材し、独自の視点で発信します。</p>
+                        </div>
+                        <div class="scrolling-item">
+                            <h3 class="font-bold text-lg text-teal-800 mb-2">パソコン部</h3>
+                            <p class="text-gray-700">プログラミングやデザインを学び、デジタル世界を創造します。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 開催概要セクション -->
+            <section class="mb-8 p-6 bg-cyan-50 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold text-teal-700 mb-4 border-b-2 border-teal-600 pb-2">開催概要</h2>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-800">
+                    <li>**日時:** 2025年9月19日(金) 9:00〜12:00</li>
+                    <li>**対象:** 中学校3年生、保護者、中学校教員</li>
+                </ul>
+            </section>
+
+            <!-- 地図セクション -->
+            <section class="mb-8 p-6 bg-cyan-50 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold text-teal-700 mb-4 border-b-2 border-teal-600 pb-2">アクセス</h2>
+                <p class="text-gray-800 mb-4">
+                    **場所:** 島根県立浜田高等学校<br>
+                    〒697-0026 島根県浜田市田町103
+                </p>
+                <div class="flex justify-center">
+                    <img src="https://placehold.co/600x400/004d40/ffffff?text=浜田高校の地図" alt="浜田高校の地図" class="rounded-lg shadow-lg">
+                </div>
+            </section>
+
+            <!-- 申し込みセクション -->
+            <section class="mb-8 p-6 bg-cyan-50 rounded-lg shadow-md text-center">
+                <h2 class="text-2xl font-semibold text-teal-700 mb-4 border-b-2 border-teal-600 pb-2">お申し込み</h2>
+                <p class="text-gray-800 mb-4">参加ご希望の方は、以下のボタンからお申し込みください。<br>
+                <span class="font-bold text-red-600">※申し込み期間: 2025年8月1日(金)〜9月10日(水)</span></p>
+                <a href="#" class="inline-block bg-orange-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-orange-600 transition duration-300">
+                    お申し込みはこちら
+                </a>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="text-center text-gray-600 text-sm mt-8 pb-4">
+            <p>&copy; 2025 島根県立浜田高等学校</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const backgroundImages = [
+                "https://placehold.co/1920x1080/4CAF50/ffffff?text=背景写真1",
+                "https://placehold.co/1920x1080/2196F3/ffffff?text=背景写真2",
+                "https://placehold.co/1920x1080/FFC107/ffffff?text=背景写真3"
+            ];
+            const backgroundImageElement = document.getElementById('backgroundImage');
+            let currentBgIndex = 0;
+
+            const updateBackgroundImage = () => {
+                backgroundImageElement.style.backgroundImage = `url(${backgroundImages[currentBgIndex]})`;
+                currentBgIndex = (currentBgIndex + 1) % backgroundImages.length;
+            };
+
+            // 10秒ごとに背景画像を更新
+            setInterval(updateBackgroundImage, 10000);
+            updateBackgroundImage();
+
+            const sliderImages = document.querySelectorAll('.slider-image');
+            let currentSliderIndex = 0;
+
+            const updateSlider = () => {
+                sliderImages.forEach(img => img.classList.remove('active'));
+                sliderImages[currentSliderIndex].classList.add('active');
+                currentSliderIndex = (currentSliderIndex + 1) % sliderImages.length;
+            };
+
+            // 5秒ごとにスライド画像を更新
+            setInterval(updateSlider, 5000);
+            updateSlider();
+        });
+    </script>
+
+</body>
+</html>
